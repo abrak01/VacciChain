@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { useAuth } from '../hooks/useFreighter';
 import { useVaccination } from '../hooks/useVaccination';
 import ConfirmMintDialog from '../components/ConfirmMintDialog';
+import IssuerDashboardSkeleton from '../components/IssuerDashboardSkeleton';
 
 const styles = {
   page: { maxWidth: 500, width: '100%', margin: '2rem auto', padding: '0 1rem', boxSizing: 'border-box' },
@@ -86,7 +87,7 @@ export default function IssuerDashboard() {
   if (isAuthorized === null) {
     return (
       <div style={styles.page}>
-        <p style={{ color: '#94a3b8' }}>Checking authorization status...</p>
+        <IssuerDashboardSkeleton />
       </div>
     );
   }
