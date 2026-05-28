@@ -67,7 +67,21 @@ describe('IssuerDashboard', () => {
   describe('when connected as issuer', () => {
     beforeEach(() => {
       useAuth.mockReturnValue({ publicKey: 'G1234567890', role: 'issuer', connect: mockConnect });
-      useVaccination.mockReturnValue({ issueVaccination: mockIssueVaccination, loading: false });
+      useVaccination.mockReturnValue({
+        issueVaccination: mockIssueVaccination,
+        checkIssuerStatus: jest.fn().mockResolvedValue(true),
+        loading: false,
+      });
+    });
+
+    it('shows skeleton while authorization is being checked', () => {
+      useVaccination.mockReturnValue({
+        issueVaccination: mockIssueVaccination,
+        checkIssuerStatus: jest.fn(() => new Promise(() => {})), // never resolves
+        loading: false,
+      });
+      render(<IssuerDashboard />);
+      expect(screen.getByLabelText('Loading issuer dashboard')).toBeInTheDocument();
     });
 
     it('should render form fields', () => {
